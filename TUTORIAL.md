@@ -69,6 +69,9 @@ Prasyarat: Python 3.10+ (cukup stdlib). Untuk Threads: `pip install playwright` 
 Versi notebook (TikTok doang, topik viral): buka `notebooks/viral_tiktok.ipynb` → Run All.
 Isinya sama dengan `--only tiktok`: ambil feed, tabel 15 teratas, ringkasan, simpan CSV/JSON/MD.
 
+Versi notebook satu topik (MBG, ≥2.000 baris): buka `notebooks/viral_mbg.ipynb` → Run All (~8 menit).
+Sumber: Google News RSS per bulan (Agu 2024–Des 2026) + tag page detik/kompas/tribun/okezone. Output: `out/mbg_<stamp>.csv`.
+
 | Argumen | Default | Keterangan |
 |---|---|---|
 | `--topic` | `viral` | kata kunci Google News + portal |
