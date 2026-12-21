@@ -303,17 +303,25 @@ def main():
     ap.add_argument("--out", default=str(Path(__file__).parent / "out"), help="folder output")
     ap.add_argument("--threads-accounts", default="cnnindonesia,detikcom,kumparancom",
                     help="akun Threads dipisah koma")
+    ap.add_argument("--only", default="",
+                    help="satu/lebih sumber: google_trends,x_trends,tiktok,google_news,portals,threads (default: semua)")
     ap.add_argument("--no-threads", action="store_true", help="lewati Threads (tanpa browser)")
     args = ap.parse_args()
 
+    only = {s.strip() for s in args.only.split(",") if s.strip()}
+    want = lambda name: not only or name in only
     rows = []
-    jobs = [
-        ("google_trends", lambda: google_trends(args.region, args.limit)),
-        ("x_trends", lambda: x_trends(args.limit)),
-        ("tiktok", lambda: tiktok(args.region, args.limit)),
-        ("google_news", lambda: google_news(args.topic, args.days, args.limit)),
-        ("portals", lambda: portals(args.topic, args.days, args.limit)),
-    ]
+    jobs = []
+    if want("google_trends"):
+        jobs.append(("google_trends", lambda: google_trends(args.region, args.limit)))
+    if want("x_trends"):
+        jobs.append(("x_trends", lambda: x_trends(args.limit)))
+    if want("tiktok"):
+        jobs.append(("tiktok", lambda: tiktok(args.region, args.limit)))
+    if want("google_news"):
+        jobs.append(("google_news", lambda: google_news(args.topic, args.days, args.limit)))
+    if want("portals"):
+        jobs.append(("portals", lambda: portals(args.topic, args.days, args.limit)))
     for name, fn in jobs:
         try:
             got = fn()
@@ -321,7 +329,7 @@ def main():
             print(f"[{name}] {len(got)} baris")
         except Exception as e:
             print(f"[{name}] GAGAL: {type(e).__name__}: {e}")
-    if not args.no_threads:
+    if want("threads") and not args.no_threads:
         accs = [a.strip() for a in args.threads_accounts.split(",") if a.strip()]
         try:
             got = threads_posts(accs)

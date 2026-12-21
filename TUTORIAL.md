@@ -74,6 +74,7 @@ Prasyarat: Python 3.10+ (cukup stdlib). Untuk Threads: `pip install playwright` 
 | `--limit` | `30` | batas baris per sumber |
 | `--out` | `./out` | folder output |
 | `--threads-accounts` | `cnnindonesia,detikcom,kumparancom` | akun Threads |
+| `--only` | semua | mode satu platform, mis. `--only tiktok` |
 | `--no-threads` | off | skip Playwright |
 
 ## 5. Cara baca output

@@ -20,7 +20,8 @@ python viral_scraper.py --topic "harga pangan" --days 7 --no-threads
 | `--region` | `ID` | region Google Trends & TikTok |
 | `--limit` | `30` | batas baris per sumber |
 | `--out` | `./out` | folder output |
-| `--threads-accounts` | `cnnindonesia,detikcom,kumparancom` | akun Threads yang di-scrape |
+| `--threads-accounts` | `cnnindonesia,detikcom,kumparancom` | akun Threads di-scrape |
+| `--only` | semua | pilih sumber, mis. `--only tiktok` atau `--only tiktok,google_news` |
 | `--no-threads` | off | skip Playwright (lebih cepat) |
 
 Output per run: `out/viral_<YYYYMMDD_HHMM>.csv` (utf-8-sig, siap Excel),
