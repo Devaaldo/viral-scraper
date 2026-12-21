@@ -66,6 +66,9 @@ python viral_scraper.py --topic "harga pangan" --days 7 --no-threads   # tanpa b
 Prasyarat: Python 3.10+ (cukup stdlib). Untuk Threads: `pip install playwright` +
 `playwright install chromium`; kalau tidak ada, pakai `--no-threads`.
 
+Versi notebook (TikTok doang, topik viral): buka `notebooks/viral_tiktok.ipynb` → Run All.
+Isinya sama dengan `--only tiktok`: ambil feed, tabel 15 teratas, ringkasan, simpan CSV/JSON/MD.
+
 | Argumen | Default | Keterangan |
 |---|---|---|
 | `--topic` | `viral` | kata kunci Google News + portal |

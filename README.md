@@ -4,6 +4,7 @@ Scraper **berita viral sosmed Indonesia** — gratis, tanpa API key, tanpa login
 Satu file: `viral_scraper.py` (stdlib Python; Playwright cuma dipakai untuk Threads).
 
 - Panduan tutor + naskah presentasi ke dosen: [TUTORIAL.md](TUTORIAL.md)
+- Notebook TikTok (satu platform, topik viral): `notebooks/viral_tiktok.ipynb`
 - Contoh output run 21 Des 2026 (116 baris): `examples/`
 
 ## Jalankan
